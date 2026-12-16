@@ -111,6 +111,13 @@ MAPPING_BY_PRODUCTS = {
                   }
                 }
               },
+            "DisorderMappingICDRefUrl": {
+                "type": "keyword"
+            },
+
+            "DisorderMappingICDRefUri": {
+                "type": "keyword"
+            },
               "Reference" : {
                 "type" : "text",
                 "fields" : {
@@ -188,7 +195,23 @@ MAPPING_BY_PRODUCTS = {
     },
   'product3': {'mappings': {}},
   'product4': {'mappings': {}},
-  'product6': {'mappings': {}},
+'product6': {
+    'mappings': {
+        'properties': {
+            'DisorderGeneAssociation': {
+                'properties': {
+                    'Gene': {
+                        'properties': {
+                            'Symbol': {
+                                'type': 'keyword'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+},
   'product7': {'mappings': {}},
   'product9_ages': {'mappings': {}},
   'product9_prev':{'mappings': {}},
