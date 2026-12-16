@@ -11,7 +11,7 @@ info:
       - Epidemiology of rare diseases
       - Natural history of rare diseases
 
-    More information on data are available <a href="https://sciences.orphadata.com/orphanet-scientific-knowledge-files/" target="_blank">here</a>.
+    More information on data are available <a href="https://www.orphadata.com/orphanet-scientific-knowledge/" target="_blank">here</a>.
 
     These data are updated twice a year (July and December) and are also available as downloadable files both in 
     <a href="https://www.orphadata.com/orphanet-scientific-knowledge-files/" target="_blank">XML and JSON formats</a>.
@@ -81,6 +81,9 @@ paths:
               - nl
               - pl
               - pt
+              - tr
+              - uk
+              - zh
       responses:
         '200':
           description: Successful operation
@@ -182,6 +185,9 @@ paths:
               - nl
               - pl
               - pt
+              - tr
+              - uk
+              - zh
       responses:
         '200':
           description: Successful operation
@@ -342,6 +348,9 @@ paths:
               - nl
               - pl
               - pt
+              - tr
+              - uk
+              - zh
       responses:
         '200':
           description: Successful operation
@@ -494,6 +503,9 @@ paths:
               - nl
               - pl
               - pt
+              - tr
+              - uk
+              - zh
       responses:
         '200':
           description: Successful operation
@@ -589,6 +601,9 @@ paths:
               - nl
               - pl
               - pt
+              - tr
+              - uk
+              - zh
       responses:
         '200':
           description: Successful operation
@@ -743,6 +758,9 @@ paths:
               - nl
               - pl
               - pt
+              - tr
+              - uk
+              - zh
       responses:
         '200':
           description: Successful operation
@@ -838,6 +856,9 @@ paths:
               - nl
               - pl
               - pt
+              - tr
+              - uk
+              - zh
       responses:
         '200':
           description: Successful operation
@@ -992,6 +1013,9 @@ paths:
               - nl
               - pl
               - pt
+              - tr
+              - uk
+              - zh
       responses:
         '200':
           description: Successful operation
@@ -1087,6 +1111,9 @@ paths:
               - nl
               - pl
               - pt
+              - tr
+              - uk
+              - zh
       responses:
         '200':
           description: Successful operation
@@ -1236,7 +1263,7 @@ paths:
                     properties:
                       __count:
                         type: integer
-                        example: 34
+                        example: 33
                       __licence:
                         type: object
                         properties:
@@ -1256,7 +1283,7 @@ paths:
                           properties:
                             hchId:
                               type: integer
-                              example: 156265
+                              example: 146
                             hchTag:
                               type: string
                               example: Orphanet classification of rare cardiac diseases
@@ -1278,7 +1305,7 @@ paths:
                         type: object
                   uri:
                     type: string
-                    example: 'https://api.orphadata.com/rd-classification/hchids'
+                    example: /rd-classification/hchids
         '403':
           description: Access denied
         '404':
@@ -1319,7 +1346,7 @@ paths:
                     properties:
                       __count:
                         type: integer
-                        example: 14
+                        example: 6623
                       __licence:
                         type: object
                         properties:
@@ -1339,10 +1366,10 @@ paths:
                           properties:
                             ORPHAcode:
                               type: integer
-                              example: 98050
+                              example: 648
                             preferredTerm:
                               type: string
-                              example: Rare allergic disease
+                              example: Noonan syndrome
                   datasetCategory:
                     type: object
                     properties:
@@ -1360,12 +1387,12 @@ paths:
                         properties:
                           hchID:
                             type: integer
-                            example: 164832
+                            example: 156
                       query:
                         type: object
                   uri:
                     type: string
-                    example: 'https://api.orphadata.com/rd-classification/hchids/164832/orphacodes'
+                    example: /rd-classification/hchids/156/orphacodes
         '403':
           description: Access denied
         '404':
@@ -1406,7 +1433,7 @@ paths:
                     properties:
                       __count:
                         type: integer
-                        example: 14
+                        example: 3110
                       __licence:
                         type: object
                         properties:
@@ -1426,22 +1453,16 @@ paths:
                           properties:
                             Date:
                               type: string
-                              example: '2026-12-03 17:13:09'
+                              example: '2022-05-01 04:44:10'
                             ORPHAcode:
                               type: integer
-                              example: 79384
+                              example: 603684
                             childs:
                               type: array
-                              items:
-                                type: integer
-                              example:
-                                - 64745
-                                - 2483
-                                - 717638
-                                - 493342
+                              example: []
                             hch_id:
                               type: integer
-                              example: 164832
+                              example: 181
                             hch_tag:
                               type: string
                               example: Orphanet classification of rare neurological diseases
@@ -1450,10 +1471,12 @@ paths:
                               items:
                                 type: integer
                               example:
-                                - 98050
+                                - 603699
+                                - 102283
+                                - 401993
                             preferredTerm:
                               type: string
-                              example: Rare urticaria
+                              example: KLHL7-related Bohring-Opitz-like/Cold-induced sweating-like overlap syndrome
                   datasetCategory:
                     type: object
                     properties:
@@ -1471,12 +1494,12 @@ paths:
                         properties:
                           hchID:
                             type: integer
-                            example: 164832
+                            example: 181
                       query:
                         type: object
                   uri:
                     type: string
-                    example: 'https://api.orphadata.com/rd-classification/hchids/164832'
+                    example: /rd-classification/hchids/181
         '403':
           description: Access denied
         '404':
@@ -1518,7 +1541,7 @@ paths:
                     properties:
                       __count:
                         type: integer
-                        example: 1
+                        example: 2
                       __licence:
                         type: object
                         properties:
@@ -1538,46 +1561,33 @@ paths:
                           properties:
                             Date:
                               type: string
-                              example: '2026-12-03 17:10:56'
+                              example: '2022-05-01 04:43:05'
                             ORPHAcode:
                               type: integer
-                              example: 101937
+                              example: 58
                             childs:
                               type: array
                               items:
                                 type: integer
                               example:
-                                - 697132
-                                - 586
-                                - 811
-                                - 300552
-                                - 700124
-                                - 730289
-                                - 180824
-                                - 695131
-                                - 456312
-                                - 700133
-                                - 199337
-                                - 309028
-                                - 103919
-                                - 313906
-                                - 676
-                                - 103918
+                                - 363717
+                                - 363722
                             hch_id:
                               type: integer
-                              example: 156557
+                              example: 156
                             hch_tag:
                               type: string
-                              example: Orphanet classification of rare gastroenterological diseases
+                              example: Orphanet classification of rare genetic diseases
                             parents:
                               type: array
                               items:
                                 type: integer
                               example:
-                                - 97935
+                                - 68356
+                                - 183500
                             preferredTerm:
                               type: string
-                              example: Rare pancreatic disease
+                              example: Alexander disease
                   datasetCategory:
                     type: object
                     properties:
@@ -1595,12 +1605,12 @@ paths:
                         properties:
                           ORPHAcode:
                             type: integer
-                            example: 101937
+                            example: 58
                       query:
                         type: object
                   uri:
                     type: string
-                    example: 'https://api.orphadata.com/rd-classification/orphacodes/101937/hchids'
+                    example: /rd-classification/orphacodes/58/hchids
         '403':
           description: Access denied
         '404':
@@ -1630,7 +1640,7 @@ paths:
                     properties:
                       __count:
                         type: integer
-                        example: 48216
+                        example: 26637
                       __licence:
                         type: object
                         properties:
@@ -1650,10 +1660,10 @@ paths:
                           properties:
                             ORPHAcode:
                               type: integer
-                              example: 97929
+                              example: 34217
                             preferredTerm:
                               type: string
-                              example: Rare cardiac disease
+                              example: Naxos disease
                   datasetCategory:
                     type: object
                     properties:
@@ -1672,7 +1682,7 @@ paths:
                         type: object
                   uri:
                     type: string
-                    example: 'https://api.orphadata.com/rd-classification/orphacodes'
+                    example: /rd-classification/orphacodes
         '403':
           description: Access denied
         '404':
@@ -1742,34 +1752,33 @@ paths:
                         properties:
                           Date:
                             type: string
-                            example: '2026-12-03 17:13:09'
+                            example: '2022-05-01 04:44:10'
                           ORPHAcode:
                             type: integer
-                            example: 79384
+                            example: 58
                           childs:
                             type: array
                             items:
                               type: integer
                             example:
-                              - 64745
-                              - 2483
-                              - 717638
-                              - 493342
+                              - 363717
+                              - 363722
                           hch_id:
                             type: integer
-                            example: 164832
+                            example: 181
                           hch_tag:
                             type: string
-                            example: Orphanet classification of rare allergic disease
+                            example: Orphanet classification of rare neurological diseases
                           parents:
                             type: array
                             items:
                               type: integer
                             example:
-                              - 98050
+                              - 182070
+                              - 68356
                           preferredTerm:
                             type: string
-                            example: Rare urticaria
+                            example: Alexander disease
                   datasetCategory:
                     type: object
                     properties:
@@ -1787,15 +1796,15 @@ paths:
                         properties:
                           ORPHAcode:
                             type: integer
-                            example: 79384
+                            example: 58
                           hchID:
                             type: integer
-                            example: 164832
+                            example: 181
                       query:
                         type: object
                   uri:
                     type: string
-                    example: 'https://api.orphadata.com/rd-classification/orphacodes/79384/hchids/164832'
+                    example: /rd-classification/orphacodes/58/hchids/181
         '403':
           description: Access denied
         '404':
