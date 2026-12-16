@@ -84,6 +84,10 @@ MAPPING_BY_PRODUCTS = {
           "ExternalReference" : {
             "type": 'nested',
             "properties" : {
+            
+            
+            
+            
               "DisorderMappingICDRelation" : {
                 "type" : "text",
                 "fields" : {
@@ -93,6 +97,16 @@ MAPPING_BY_PRODUCTS = {
                   }
                 }
               },
+              "DisorderMappingICDRefUrl" : {
+            "type" : "keyword"
+        },
+
+        "DisorderMappingICDRefUri" : {
+            "type" : "keyword"
+        },
+              
+              
+              
               "DisorderMappingRelation" : {
                 "type" : "text",
                 "fields" : {
@@ -103,24 +117,6 @@ MAPPING_BY_PRODUCTS = {
                 }
               },
               "DisorderMappingValidationStatus" : {
-                "type" : "text",
-                "fields" : {
-                  "keyword" : {
-                    "type" : "keyword",
-                    "ignore_above" : 256
-                  }
-                }
-              },
-              "DisorderMappingICDRefUrl" : {
-                "type" : "text",
-                "fields" : {
-                  "keyword" : {
-                    "type" : "keyword",
-                    "ignore_above" : 256
-                  }
-                }
-              },
-              "DisorderMappingICDRefUri" : {
                 "type" : "text",
                 "fields" : {
                   "keyword" : {
@@ -206,7 +202,23 @@ MAPPING_BY_PRODUCTS = {
     },
   'product3': {'mappings': {}},
   'product4': {'mappings': {}},
-  'product6': {'mappings': {}},
+'product6': {
+    'mappings': {
+        'properties': {
+            'DisorderGeneAssociation': {
+                'properties': {
+                    'Gene': {
+                        'properties': {
+                            'Symbol': {
+                                'type': 'keyword'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+},
   'product7': {'mappings': {}},
   'product9_ages': {'mappings': {}},
   'product9_prev':{'mappings': {}},
