@@ -111,6 +111,24 @@ MAPPING_BY_PRODUCTS = {
                   }
                 }
               },
+              "DisorderMappingICDRefUrl" : {
+                "type" : "text",
+                "fields" : {
+                  "keyword" : {
+                    "type" : "keyword",
+                    "ignore_above" : 256
+                  }
+                }
+              },
+              "DisorderMappingICDRefUri" : {
+                "type" : "text",
+                "fields" : {
+                  "keyword" : {
+                    "type" : "keyword",
+                    "ignore_above" : 256
+                  }
+                }
+              },
               "Reference" : {
                 "type" : "text",
                 "fields" : {
