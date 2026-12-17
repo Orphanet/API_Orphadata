@@ -125,6 +125,13 @@ MAPPING_BY_PRODUCTS = {
                   }
                 }
               },
+            "DisorderMappingICDRefUrl": {
+                "type": "keyword"
+            },
+
+            "DisorderMappingICDRefUri": {
+                "type": "keyword"
+            },
               "Reference" : {
                 "type" : "text",
                 "fields" : {
