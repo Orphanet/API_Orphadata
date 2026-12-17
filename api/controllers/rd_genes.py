@@ -10,6 +10,32 @@ PRODUCT = PRODUCTS.get('product6')
 index = "orphadata_en_product6"
 
 
+def _format_gene_locus(gene):
+    """Convertit Locus (str) en liste d'objets attendue par l'ancien modèle de l'api (qui n'existe plus dans sior)."""
+    locus = gene.get("Locus")
+    if isinstance(locus, str):
+        gene["Locus"] = [
+            {
+                "GeneLocus": locus,
+                "LocusKey": 1
+            }
+        ]
+    elif locus is None:
+        gene["Locus"] = []
+
+
+def _normalize_associations(doc, rename_name=True):
+    """Normalise les associations DisorderGeneAssociation d'un document."""
+    associations = doc.get("DisorderGeneAssociation") or []
+    for assoc in associations:
+        gene = assoc.get("Gene")
+        if not gene:
+            continue
+        if rename_name and "Preferred term" in gene:
+            gene["name"] = gene.pop("Preferred term")
+        _format_gene_locus(gene)
+
+
 def query_genes_base():  # noqa: E501
     """Get all rare diseases associated to at least one gene.
 
@@ -27,6 +53,11 @@ def query_genes_base():  # noqa: E501
 
     es_client = current_app.config.get('ES_NODE')
     response = qc.es_scroll(es_client, index, query)
+
+    if not isinstance(response, tuple):
+        for hit in response:
+            _normalize_associations(hit, rename_name=False)
+
     wrapped_response = ResponseWrapper(ctl_response=response, request=request, product=PRODUCT)
     
     return wrapped_response.get()
@@ -71,8 +102,7 @@ def query_genes_by_orphacode(orphacode):  # noqa: E501
     response = qc.single_res(es_client, index, query)
 
     if not isinstance(response, tuple):
-        for i in range(len(response["DisorderGeneAssociation"])):
-            response["DisorderGeneAssociation"][i]["Gene"]["name"] = response["DisorderGeneAssociation"][i]["Gene"].pop("Preferred term")
+        _normalize_associations(response, rename_name=True)
     
     wrapped_response = ResponseWrapper(ctl_response=response, request=request, product=PRODUCT)
     
@@ -133,8 +163,7 @@ def query_genes_by_symbol(symbol):
 
     if not isinstance(response, tuple):
         for hit in response:
-            for i in range(len(hit["DisorderGeneAssociation"])):
-                hit["DisorderGeneAssociation"][i]["Gene"]["name"] = hit["DisorderGeneAssociation"][i]["Gene"].pop("Preferred term")
+            _normalize_associations(hit, rename_name=True)
 
     wrapped_response = ResponseWrapper(ctl_response=response, request=request, product=PRODUCT)
     
@@ -161,8 +190,7 @@ def query_genes_by_name(name):
 
     if not isinstance(response, tuple):
         for hit in response:
-            for i in range(len(hit["DisorderGeneAssociation"])):
-                hit["DisorderGeneAssociation"][i]["Gene"]["name"] = hit["DisorderGeneAssociation"][i]["Gene"].pop("Preferred term")
+            _normalize_associations(hit, rename_name=True)
             
     wrapped_response = ResponseWrapper(ctl_response=response, request=request, product=PRODUCT)
     
